@@ -1,4 +1,3 @@
-Using AI to automatically generate release notes for GitHub Actions
 How to monitor Docker containers with Prometheus and Grafana
 Cost optimization strategies for running AI models in the cloud
 Automating database backups for PostgreSQL on an Ubuntu server
