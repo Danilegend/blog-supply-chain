@@ -146,7 +146,12 @@ def main():
 
     fm = load_post(args.slug)
 
-    token = os.environ.get("LINKEDIN_ACCESS_TOKEN")
+    try:
+        from linkedin_token import get_linkedin_access_token
+    except ImportError:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from linkedin_token import get_linkedin_access_token
+    token = get_linkedin_access_token()
     author_urn = os.environ.get("LINKEDIN_AUTHOR_URN")
 
     if not args.post:
