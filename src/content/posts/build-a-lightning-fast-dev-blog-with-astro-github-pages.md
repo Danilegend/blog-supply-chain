@@ -4,6 +4,7 @@ description: "Learn how to build and deploy a blazing-fast, zero-JS static devel
 pubDate: 2026-11-06
 linkedinSummary: "Tired of slow, bloated blogging platforms that require constant maintenance and security updates? In my latest guide, I break down how to build a lightning-fast, zero-JS developer blog using Astro and GitHub Pages. You'll learn how to set up type-safe content collections, write Markdown, and automate deployments in under 30 minutes for zero cost. Click through to read the full tutorial and upgrade your technical writing stack today!"
 affiliateDisclosure: true
+tags: ["astro", "blogging", "seo"]
 draft: false
 ---
 

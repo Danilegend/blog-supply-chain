@@ -4,6 +4,7 @@ description: "Learn how to build an automated changelog pipeline using GitHub Ac
 pubDate: 2026-12-07
 linkedinSummary: "Tired of spending hours writing manual release notes or staring at unreadable GitHub auto-generated commit dumps? Learn how to build an automated, AI-powered changelog pipeline using GitHub Actions and LLMs that turns messy Git histories into clean, stakeholder-ready documentation. Read the full post to see how you can streamline your release process today."
 affiliateDisclosure: true
+tags: ["github-actions", "ai", "automation"]
 draft: false
 images:
   - "https://images.pexels.com/photos/4584830/pexels-photo-4584830.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"

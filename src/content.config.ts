@@ -12,6 +12,7 @@ const posts = defineCollection({
     linkedinSummary: z.string().optional(),
     affiliateDisclosure: z.boolean().default(true),
     draft: z.boolean().default(false),
+    tags: z.array(z.string()).default([]),
     // Add this line to support an array of images
     images: z.array(z.string()).optional(), 
   }),

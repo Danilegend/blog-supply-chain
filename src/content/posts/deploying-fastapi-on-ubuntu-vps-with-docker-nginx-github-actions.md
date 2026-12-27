@@ -4,6 +4,7 @@ description: "Step-by-step guide to deploying production-ready FastAPI apps on a
 pubDate: 2026-11-23
 linkedinSummary: "Tired of high PaaS bills on Heroku or Vercel for your Python workloads? Moving your FastAPI app to a self-hosted Ubuntu VPS gives you complete architectural control while keeping infrastructure costs low. In this step-by-step guide, we demonstrate how to set up a production-ready server hardened with UFW, Docker multi-stage builds, Nginx reverse proxying, and automated GitHub Actions CI/CD pipelines. Read the full post to build a secure, zero-downtime deployment stack for your APIs today!"
 affiliateDisclosure: true
+tags: ["fastapi", "docker", "ubuntu", "github-actions"]
 draft: false
 images:
   - "https://images.pexels.com/photos/1010487/pexels-photo-1010487.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"

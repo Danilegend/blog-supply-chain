@@ -4,6 +4,7 @@ description: "A calendar tells you when to publish. A supply chain tells you wha
 pubDate: 2026-11-04
 linkedinSummary: "Most teams treat content like a calendar problem. The ones that win treat it like a supply chain — inputs, transformations, quality gates, distribution. Here's the difference and why it compounds."
 affiliateDisclosure: true
+tags: ["content", "automation", "ai"]
 draft: false
 ---
 
@@ -26,4 +27,4 @@ Each stage has a pass/fail condition. Nothing moves forward on vibes.
 
 When every post feeds the next one — internal links, canonical topics, a consistent affiliate stack — the output is greater than the sum of the parts. A calendar just produces posts. A supply chain produces an asset.
 
-Try [AFFILIATE_LINK] if you want the full framework.
+Use this framework to build your own supply chain step by step.

@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+const posts = await getCollection('posts', ({data}) => !data.draft);
+const counts = new Map();
+for (const p of posts) for (const t of p.data.tags) counts.set(t,(counts.get(t)??0)+1);
+const tags=[...counts.entries()].sort((a,b)=>b[1]-a[1]);
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<Layout title="Topics | Blog Supply Chain" description="Browse automation, DevOps, Docker, GitHub Actions, AI and IT support topics.">
+  <main style="max-width:720px;margin:0 auto;padding:2rem 1rem;">
+    <h1>Topics</h1>
+    <ul>{tags.map(([t,c])=>(<li><a href={`${base}/tags/${t}/`}>{t}</a> ({c})</li>))}</ul>
+  </main>
+</Layout>

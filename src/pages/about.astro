@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<Layout title="About Daniel Sema | Blog Supply Chain" description="Daniel Sema is a Junior IT Support Specialist in Vantaa, Finland, writing about automation, DevOps, AI workflows and practical IT support.">
+  <article class="prose" style="max-width:720px;margin:0 auto;padding:2rem 1rem;">
+    <h1>About Daniel</h1>
+    <p>Hello, I am <strong>Daniel Sema</strong>, a Junior IT Support Specialist based in Vantaa, Finland. I work with Windows, Microsoft 365, Entra ID, Intune and help desk support, and I am completing IT Support studies at Taitotalo, Helsinki.</p>
+    <p>On this blog I share practical guides about automation, DevOps, AI workflows and IT support — written simply, tested in real projects, and reviewed by me before publishing.</p>
+    <p>Some posts may contain affiliate links. If you buy through them, I may earn a commission at no extra cost to you. I only recommend tools I would use myself.</p>
+    <p>
+      <a href="https://dani-sema.netlify.app/">My portfolio</a> ·
+      <a href="https://github.com/Danilegend">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/daniel-sema/">LinkedIn</a> ·
+      <a href={`${base}/blog/`}>Read the blog</a>
+    </p>
+  </article>
+</Layout>

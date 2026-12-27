@@ -8,6 +8,7 @@ interface Props {
   ogType?: "website" | "article";
   articlePublishedTime?: string;
   wide?: boolean;
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
@@ -17,6 +18,7 @@ const {
   ogType = "website",
   articlePublishedTime,
   wide = false,
+  jsonLd,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -54,6 +56,7 @@ const ogImageURL = ogImage.startsWith("http") ? ogImage : Astro.site ? new URL(`
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
 
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <!-- Theme Script (Prevents flash of white on load) -->
     <script is:inline>
       const theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -75,6 +78,8 @@ const ogImageURL = ogImage.startsWith("http") ? ogImage : Astro.site ? new URL(`
         <nav>
           <a href={`${base}/`} class:list={[{ active: isHome }]}>Home</a>
           <a href={`${base}/blog/`} class:list={[{ active: isBlog }]}>Blog</a>
+          <a href={`${base}/tags/`}>Topics</a>
+          <a href={`${base}/about/`}>About</a>
           <button id="theme-toggle" aria-label="Toggle dark mode" style="background:none; border:none; cursor:pointer; font-size:1.2rem; color:var(--color-fg); padding:0; margin-left:1rem;">🌓</button>
         </nav>
       </div>

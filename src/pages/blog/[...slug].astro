@@ -22,6 +22,9 @@ const formattedDate = post.data.pubDate.toLocaleDateString("en-US", {
   year: "numeric", month: "long", day: "numeric",
 });
 
+const allPosts = await getCollection('posts', ({ data }) => !data.draft);
+const related = allPosts.filter(x=>x.id!==post.id).map(x=>({x,s:x.data.tags.filter(tag=>post.data.tags.includes(tag)).length})).filter(r=>r.s>0).sort((a,b)=>b.s-a.s).slice(0,3).map(r=>r.x);
+const jsonLd={"@context":"https://schema.org","@type":"Article",headline:post.data.title,description:post.data.description,datePublished:post.data.pubDate.toISOString(),author:{"@type":"Person",name:"Daniel Sema",url:"https://dani-sema.netlify.app/",sameAs:["https://github.com/Danilegend","https://www.linkedin.com/in/daniel-sema/"]},publisher:{"@type":"Person",name:"Daniel Sema"},mainEntityOfPage:`https://danilegend.github.io/blog-supply-chain/blog/${post.id}/`,keywords:post.data.tags.join(", ")};
 const shareText = encodeURIComponent(`Check out "${post.data.title}" on Blog Supply Chain!`);
 const postUrl = encodeURIComponent(`https://danilegend.github.io/blog-supply-chain/blog/${post.id}/`);
 ---
@@ -32,6 +35,7 @@ const postUrl = encodeURIComponent(`https://danilegend.github.io/blog-supply-cha
   ogType="article"
   articlePublishedTime={post.data.pubDate.toISOString()}
   wide={true}
+  jsonLd={jsonLd}
 >
   <div class="article-layout">
     
@@ -81,6 +85,9 @@ const postUrl = encodeURIComponent(`https://danilegend.github.io/blog-supply-cha
         <a href={`https://api.whatsapp.com/send?text=${shareText}%20${postUrl}`} target="_blank" rel="noopener" class="share-btn">WhatsApp</a>
       </div>
 
+      {post.data.tags.length>0 && (<p>Topics: {post.data.tags.map(tag=>(<><a href={`${base}/tags/${tag}/`}>{tag}</a>{" "}</>))}</p>)}
+      <aside class="article-disclosure"><p><strong>About the author:</strong> Daniel Sema is a Junior IT Support Specialist in Vantaa, Finland. <a href="https://dani-sema.netlify.app/">Portfolio</a> · <a href="https://www.linkedin.com/in/daniel-sema/">LinkedIn</a> · <a href={`${base}/about/`}>About</a></p></aside>
+      {related.length>0 && (<section><h2>Related posts</h2><ul>{related.map(r=>(<li><a href={`${base}/blog/${r.id}/`}>{r.data.title}</a></li>))}</ul></section>)}
       <AdSlot slot="article-bottom" label="Advertisement" />
 
       {post.data.affiliateDisclosure && (

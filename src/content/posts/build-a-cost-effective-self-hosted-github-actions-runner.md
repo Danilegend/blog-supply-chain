@@ -4,6 +4,7 @@ description: "Learn how to build a budget-friendly, secure self-hosted GitHub Ac
 pubDate: 2026-11-30
 linkedinSummary: "Stop burning cash on overage fees for standard GitHub Actions runners and protect your IP with a custom setup. This deep dive walks you through provisioning a budget VPS, hardening your OS, configuring systemd services, and scaling ephemeral runners securely. Ready to slash your CI/CD overhead? Read the full guide here."
 affiliateDisclosure: true
+tags: ["github-actions", "devops"]
 draft: false
 images:
   - "https://images.pexels.com/photos/11035544/pexels-photo-11035544.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"

@@ -4,6 +4,7 @@ description: "Learn how to build a scalable, CI/CD-driven affiliate link pipelin
 pubDate: 2026-11-05
 linkedinSummary: "Managing affiliate links across static site generators like Hugo, Astro, or Next.js usually means dealing with broken URLs, manual updates, and scattered Markdown files. This deep dive explores how to build a scalable, CI/CD-driven pipeline using a centralized JSON schema, build-time validation, and edge-level Cloudflare redirects. Stop letting manual link debt slow down your content pipeline and read the full guide to automate your static site monetization."
 affiliateDisclosure: true
+tags: ["affiliate", "astro", "automation"]
 draft: false
 images:
   - "/images/docker-optimization-1.png"
@@ -75,10 +76,10 @@ A lightweight worker can intercept requests matching a specific pattern, read di
 
 Scaling an affiliate strategy requires continuous monitoring. You can automate the retrieval of click data and conversion metrics by querying affiliate network APIs (such as Amazon PA-API, Impact, or ShareASale) and aggregating them into a unified internal dashboard.
 
-Simultaneously, you should protect your revenue streams by running automated weekly health-check scripts against your `links.json` file to detect HTTP 404s, redirect loops, or broken target URLs. Using [Kit (formerly ConvertKit)](https://convertkit.com?ref=yourlink) or specialized developer-first observability tools, you can configure automated webhook alerts to notify your engineering or content team via Slack or Discord the moment a high-performing affiliate link goes dead.
+Simultaneously, you should protect your revenue streams by running automated weekly health-check scripts against your `links.json` file to detect HTTP 404s, redirect loops, or broken target URLs. Using Kit (formerly ConvertKit) or specialized developer-first observability tools, you can configure automated webhook alerts to notify your engineering or content team via Slack or Discord the moment a high-performing affiliate link goes dead.
 
 ## Conclusion and Complete Reference Implementation
 
 By combining a centralized JSON link database, build-time validation scripts, edge-level Cloudflare routing, and automated API monitoring, you completely eliminate manual link debt. Your static site remains fast and secure, while your monetization workflow behaves with the scalability of a dynamic web application.
 
-A complete reference implementation—including the boilerplate GitHub Actions workflow, Node.js ingestion scripts, and Cloudflare Worker template—is available in our public GitHub repository. Fork the repo, wire up your edge worker, and [AFFILIATE_LINK]
+A complete reference implementation—including the boilerplate GitHub Actions workflow, Node.js ingestion scripts, and Cloudflare Worker template—is available in our public GitHub repository. Fork the repo, wire up your edge worker,
