@@ -827,3 +827,10 @@ img { max-width: 100%; height: auto; }
 .topic-card:hover{transform:translateY(-3px);border-color:var(--color-accent);text-decoration:none;}
 .topic-card strong{font-size:1.1rem;}
 .topic-card span{color:var(--color-muted);font-size:.9rem;}
+
+.topics-head{position:relative;border-radius:12px;overflow:hidden;margin-bottom:1rem;}
+.topics-head img{width:100%;height:110px;object-fit:cover;display:block;filter:brightness(.65);}
+.topics-head h3{position:absolute;left:1rem;bottom:.7rem;margin:0;color:#fff;font-size:1.25rem;text-shadow:0 2px 8px rgba(0,0,0,.6);}
+.topic-icon{font-size:1rem;}
+.topic-chip{transition:transform .15s,border-color .15s,background .15s;}
+.topic-chip:hover{transform:translateY(-2px);}
