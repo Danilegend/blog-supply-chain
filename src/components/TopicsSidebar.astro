@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+const posts = await getCollection('posts', ({data}) => !data.draft);
+const counts = new Map();
+for (const p of posts) for (const t of p.data.tags) counts.set(t,(counts.get(t)??0)+1);
+const topics=[...counts.entries()].sort((a,b)=>b[1]-a[1]);
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const label=(t:string)=>t.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
+---
+<div class="sidebar-widget topics-widget">
+  <h3>Explore Topics</h3>
+  <div class="topic-chips">
+    {topics.map(([t,c])=>(<a class="topic-chip" href={`${base}/tags/${t}/`}>{label(t)} <span>{c}</span></a>))}
+  </div>
+</div>

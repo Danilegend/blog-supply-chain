@@ -6,10 +6,11 @@ const counts = new Map();
 for (const p of posts) for (const t of p.data.tags) counts.set(t,(counts.get(t)??0)+1);
 const tags=[...counts.entries()].sort((a,b)=>b[1]-a[1]);
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const label=(t:string)=>t.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
 ---
-<Layout title="Topics | Blog Supply Chain" description="Browse automation, DevOps, Docker, GitHub Actions, AI and IT support topics.">
-  <main style="max-width:720px;margin:0 auto;padding:2rem 1rem;">
-    <h1>Topics</h1>
-    <ul>{tags.map(([t,c])=>(<li><a href={`${base}/tags/${t}/`}>{t}</a> ({c})</li>))}</ul>
+<Layout title="Topics | Blog Supply Chain" description="Browse automation, DevOps, Docker, GitHub Actions, AI and IT support topics." wide={true}>
+  <main style="max-width:1000px;margin:0 auto;padding:2rem 1rem;">
+    <header class="page-header"><h1>Explore Topics</h1><p class="muted">Pick a topic and start learning, step by step.</p></header>
+    <div class="topics-grid">{tags.map(([t,c])=>(<a class="topic-card" href={`${base}/tags/${t}/`}><strong>{label(t)}</strong><span>{c} {c===1?'article':'articles'} →</span></a>))}</div>
   </main>
 </Layout>

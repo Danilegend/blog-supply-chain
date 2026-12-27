@@ -2,6 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import AdSlot from '../../components/AdSlot.astro';
+import TopicsSidebar from '../../components/TopicsSidebar.astro';
 
 type Post = CollectionEntry<'posts'>;
 
@@ -81,6 +82,7 @@ function readingTime(body: string | undefined): string {
 
     <!-- Sidebar -->
     <aside class="blog-sidebar">
+      <TopicsSidebar />
       
       <!-- Vertical Timeline Widget -->
       <div class="sidebar-widget timeline-widget">
