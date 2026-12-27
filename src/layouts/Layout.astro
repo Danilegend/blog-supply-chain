@@ -58,6 +58,8 @@ const ogImageURL = ogImage.startsWith("http") ? ogImage : Astro.site ? new URL(`
     <meta name="twitter:image" content={ogImageURL} />
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0TCBF0SWCF"></script>
+    <script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0TCBF0SWCF');</script>
     <!-- Theme Script (Prevents flash of white on load) -->
     <script is:inline>
       const theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
