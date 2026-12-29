@@ -3,7 +3,8 @@ title: "Automating Production-Grade PostgreSQL Backups on Ubuntu"
 description: "Learn how to build a bulletproof, encrypted, and automated PostgreSQL backup pipeline on Ubuntu with offsite sync, error handling, and monitoring."
 pubDate: 2026-12-28
 linkedinSummary: "Relying on unmonitored pg_dump cron jobs for PostgreSQL is a major operational risk that leaves teams blind to silent backup failures. This comprehensive guide details how to build a production-grade backup pipeline on Ubuntu with encrypted storage, offsite S3 replication, strict credential management, and automated alerts. Read the full guide to ensure your RPO and RTO targets are met before disaster strikes."
-affiliateDisclosure: true
+affiliateDisclosure: false
+tags: ["ubuntu", "devops", "automation"]
 draft: false
 images:
   - "https://images.pexels.com/photos/12093423/pexels-photo-12093423.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
