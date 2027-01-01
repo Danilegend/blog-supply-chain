@@ -4,7 +4,7 @@ description: "Set up a fast, private WireGuard VPN on an Ubuntu server, connect 
 pubDate: 2027-01-01
 affiliateDisclosure: false
 tags: ["ubuntu", "devops", "security"]
-draft: true
+draft: false
 ---
 
 ## Why run your own VPN?
